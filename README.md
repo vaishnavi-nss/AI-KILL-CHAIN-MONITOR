@@ -1,73 +1,100 @@
-# 🔐 AI Kill Chain Monitor  
-### Human-Guided AI Cybersecurity Testing System
+# 🔐 AI Kill Chain Monitor
+### Human-Guided AI Cybersecurity Assessment System
 
-A hybrid cybersecurity assessment framework that combines **AI-driven automation** with **human decision-making** to perform safe, efficient, and accurate vulnerability testing. The system follows a structured *kill chain approach* including scanning, validation, prioritization, and reporting.
+AI Kill Chain Monitor is a modular cybersecurity assessment framework designed to automate network reconnaissance, identify potential security risks, and support informed security decisions through human-guided analysis.
 
----
+The project combines traditional security scanning techniques with rule-based risk classification. Its planned LLM integration using **Ollama** will introduce contextual security analysis, natural-language explanations, and AI-assisted remediation recommendations.
 
 ## 🚀 Features
 
-- 🔍 Smart port scanning using Nmap  
-- 🧠 AI-inspired risk tagging (rule-based for now)  
-- ⚠️ Severity classification (High / Medium / Low)  
-- 🧩 Modular architecture (scanner, validator, reporting)  
-- 📊 Structured JSON output for easy integration  
-- 🛡️ Human-in-the-loop validation for safer testing  
+### Current Implementation
+- **Network Scanning:** Uses Nmap to discover open ports and running services on authorized targets.
+- **Service Detection:** Collects information about discovered network services.
+- **Risk Classification:** Applies rule-based logic to categorize potential risks.
+- **Severity Assessment:** Assigns High, Medium, and Low severity levels.
+- **Input Validation:** Validates scan inputs and processes discovered findings.
+- **Structured Reporting:** Generates JSON-based scan results.
+- **Modular Architecture:** Separates scanning, validation, API handling, and data models.
 
----
+### Planned LLM Integration
+- **AI-Powered Security Analysis:** Integrate a locally hosted LLM through Ollama to analyze scan findings.
+- **Context-Aware Risk Explanations:** Generate understandable explanations of potential security concerns.
+- **AI-Assisted Recommendations:** Suggest remediation and further investigation steps.
+- **Structured LLM Outputs:** Generate consistent, machine-readable security assessments.
+- **Human-in-the-Loop Validation:** Allow security analysts to review and validate AI-generated findings.
+- **LLM Evaluation:** Evaluate response quality, consistency, and factual grounding using predefined test cases.
 
-## 🏗️ System Workflow
+## 🏗️ System Architecture
 
-1. **Setup & Planning** – Define target system  
-2. **Smart Scanning** – Discover ports and services  
-3. **Validation** – Remove duplicates & classify risks  
-4. **Prioritization** – Assign severity levels  
-5. **Reporting** – Generate structured results  
+The proposed workflow consists of the following stages:
 
----
+1. **Target Configuration:** Specify an authorized target for security assessment.
+2. **Network Reconnaissance:** Perform Nmap-based scanning to discover open ports and services.
+3. **Finding Validation:** Process scan results, remove duplicates, and validate discovered information.
+4. **Rule-Based Risk Assessment:** Apply predefined rules to classify potential security risks.
+5. **LLM-Based Analysis (Planned):** Use Ollama to interpret findings and generate contextual explanations.
+6. **Human Review (Planned):** Allow analysts to review and validate AI-generated assessments.
+7. **Security Reporting:** Produce structured results and security recommendations.
 
 ## ⚙️ Tech Stack
 
-- **Backend:** FastAPI  
-- **Scanning Tool:** Nmap  
-- **Language:** Python  
-- **API Testing:** Swagger UI  
-
----
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | FastAPI |
+| Network Scanner | Nmap |
+| LLM Runtime (Planned) | Ollama |
+| API Documentation | Swagger UI |
+| Data Format | JSON |
+| Testing | Pytest (Planned) |
 
 ## 📁 Project Structure
 
+```text
 ai-kill-chain/
-
 │
-├── main.py # FastAPI app
-
-├── scanner.py # Phase 2: Scanning logic
-
-├── validator.py # Phase 3: Validation & severity
-
-├── models.py # Input schema
-
+├── main.py                  # FastAPI application
+├── scanner.py               # Network scanning logic
+├── validator.py             # Finding validation and risk classification
+├── models.py                # Input and data models
+│
 ├── data/
-
-│ └── scan_results.json
-
+│   └── scan_results.json    # Structured scan results
+│
 ├── requirements.txt
-
 └── README.md
+```
 
-🎯 Key Concepts Implemented
+Additional modules for LLM analysis, prompt engineering, and evaluation will be introduced as development progresses.
 
-1. Human-Guided AI Decision Model
-2. Vulnerability Discovery & Analysis
-3. Risk Prioritization
-4. Modular Backend Design
-5. Ethical & Controlled Testing Approach
-   
-🔮 Future Scope
+## 🧠 Key Concepts
 
-1. 🤖 Integrate ML/AI models for smarter detection
-2. ☁️ Cloud-based scanning support
-3. 📊 Dashboard with visual analytics
-4. 🛡️ Real-time monitoring system
-5. 📄 Automated PDF report generation
+- Network Reconnaissance
+- Vulnerability Assessment
+- Rule-Based Risk Classification
+- Large Language Model (LLM) Integration
+- Prompt Engineering and Context Engineering
+- Human-in-the-Loop AI Systems
+- Structured AI Outputs
+- Explainable Security Analysis
+
+## 🛡️ Security Considerations
+
+- Scanning is intended only for systems for which explicit authorization has been obtained.
+- AI-generated findings are advisory and should not be treated as confirmed vulnerabilities.
+- Human validation remains an essential part of the assessment process.
+- The LLM is intended for analysis and recommendations, not autonomous execution of security operations.
+
+## 🔮 Future Scope
+
+- Complete Ollama-based LLM integration.
+- Context-aware security analysis and risk explanations.
+- AI-assisted remediation recommendations.
+- Human approval and feedback mechanisms.
+- Evaluation of LLM-generated security assessments.
+- Interactive security monitoring dashboard.
+- Automated PDF security reports.
+
+## ⚠️ Disclaimer
+
+This project is developed for educational and authorized cybersecurity assessment purposes only. Users are responsible for ensuring that all scanning activities comply with applicable laws and permissions.
